@@ -2,7 +2,7 @@
 # Official Gradle image pinned to the wrapper's version (gradle/wrapper/gradle-wrapper.properties), so the
 # build doesn't download Gradle (that download is slow and fails on some networks).
 # Base images are pinned by digest (AOS-622); Dependabot proposes updates.
-FROM gradle:9.8.1-jdk25@sha256:4a80c8083135754f689c3e31bb858a22282c66f5625cafb09ed217814b363ee5 AS build
+FROM gradle:9.9.3-jdk25@sha256:eac075c62b05b8129307dace8bdfd5da4e7c9c87ef0fc896324ef1608bab8742 AS build
 WORKDIR /src
 
 # Build scripts first, so dependency downloads are cached between code changes.
@@ -15,7 +15,7 @@ COPY src ./src
 RUN gradle --no-daemon -q buildFatJar -x test
 
 # ── Run: slim JRE, non-root ──
-FROM eclipse-temurin:25-jre-alpine@sha256:3c0a9084927a221ccd1d007fcaf614465672c0af37aaa834c5184483afe56d61
+FROM eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
 RUN addgroup -S app && adduser -S -G app app
 WORKDIR /app
 COPY --from=build /src/build/libs/*-all.jar /app/api.jar
